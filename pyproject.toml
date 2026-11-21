@@ -1,0 +1,22 @@
+[project]
+name = "maintainerr-mcp"
+version = "0.0.0"
+description = "MCP server for Maintainerr's REST API"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = ["fastmcp>=2.0.0", "httpx>=0.27.0"]
+
+[project.scripts]
+maintainerr-mcp = "maintainerr_mcp:main"
+
+[dependency-groups]
+dev = ["pytest>=8.0.0", "pytest-asyncio>=0.24.0"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+markers = ["integration: hits a real Maintainerr instance (needs MAINTAINERR_URL)"]
+addopts = "-m 'not integration'"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
